@@ -1,0 +1,21 @@
+# Local infra helpers. Primary DB for this project is XAMPP MySQL/MariaDB (`mmo-game`).
+# Redis is optional for early API work; required later for locks / BullMQ.
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: mmo-game-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - mmo_redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    command: ['redis-server', '--maxmemory', '256mb', '--maxmemory-policy', 'allkeys-lru', '--save', '60', '1000']
+
+volumes:
+  mmo_redis_data:

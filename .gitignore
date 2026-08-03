@@ -1,0 +1,38 @@
+# Dependencies — keep explicit so SCM never picks up workspace installs
+node_modules/
+**/node_modules/
+.pnpm-store/
+backend/node_modules/
+frontend/node_modules/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Builds
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+backend/dist/
+frontend/.next/
+frontend/out/
+
+# Logs / OS
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Docker volumes (if ever bind-mounted locally)
+.data/

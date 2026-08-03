@@ -1,0 +1,19 @@
+{
+  "name": "mmo-game",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:infra": "docker compose up -d",
+    "dev:infra:down": "docker compose down",
+    "dev:api": "pnpm --filter backend start:dev",
+    "dev:web": "pnpm --filter frontend dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "db:convert": "python3 scripts/pg_to_mysql.py",
+    "db:apply": "bash scripts/db-apply.sh",
+    "db:mysql": "/Applications/XAMPP/xamppfiles/bin/mysql --socket=/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock -u root mmo-game"
+  }
+}
